@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7e8f1">
+  <title>PANGAN | Vape Awareness Showcase</title>
+  <style>
+    :root {
+      --ink:#292233; --muted:#746b78; --pink:#df83b5; --pink-dark:#a94e83;
+      --lav:#e9dcf4; --blue:#e5eff8; --cream:#f5eee5; --white:#fff;
+      --line:#eee6ed; --shadow:0 14px 35px rgba(50,31,55,.09);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    .topline{background:var(--ink);color:#fff;text-align:center;padding:8px 15px;font-size:11px;letter-spacing:1.4px}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav-wrap{max-width:1200px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .logo{font-size:24px;font-weight:900;letter-spacing:1.5px;white-space:nowrap}
+    .logo span{color:var(--pink-dark)}
+    nav{display:flex;gap:24px;align-items:center}
+    nav a{font-size:13px;font-weight:700;color:#514858}
+    nav a:hover{color:var(--pink-dark)}
+    .search{display:flex;border:1px solid #e8dfe8;border-radius:30px;overflow:hidden;background:#fff;min-width:220px}
+    .search input{border:0;outline:0;padding:10px 14px;width:100%;min-width:0;font-size:12px}
+    .search button{border:0;background:var(--ink);color:#fff;padding:0 15px;cursor:pointer}
+    .hero{background:linear-gradient(115deg,#f7dce9 0%,#eadcf2 55%,#dceaf7 100%);overflow:hidden}
+    .hero-inner{max-width:1200px;margin:auto;min-height:440px;padding:65px 24px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px}
+    .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--pink-dark);font-weight:800}
+    h1{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-2px;margin:16px 0;color:#30263a}
+    h1 span{color:var(--pink-dark)}
+    .hero-copy{max-width:530px;color:#5e5363;font-size:15px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-block;padding:13px 22px;border-radius:28px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;letter-spacing:.7px;border:0;cursor:pointer}
+    .btn.secondary{background:transparent;color:var(--ink);border:1px solid #bbaabd}
+    .hero-art{height:300px;position:relative;display:flex;align-items:center;justify-content:center}
+    .orb{position:absolute;border-radius:50%;background:#ffffff70}
+    .orb.one{width:270px;height:270px;right:8%;top:10px}
+    .orb.two{width:140px;height:140px;left:5%;bottom:0;background:#d991bc55}
+    .art-word{position:relative;font-size:clamp(70px,12vw,130px);font-weight:900;letter-spacing:-8px;color:#a75e92;text-shadow:8px 12px 0 #ffffff70}
+    .section{max-width:1200px;margin:auto;padding:76px 24px}
+    .section-head{text-align:center;margin:0 auto 34px;max-width:650px}
+    .section-head .eyebrow{margin-bottom:8px}
+    h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin-bottom:12px}
+    .section-head p:last-child{color:var(--muted);font-size:14px}
+    .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .category{padding:24px 18px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 8px 24px #33223b08;transition:.2s}
+    .category:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .category-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:var(--lav);margin-bottom:15px}
+    .category:nth-child(2) .category-icon{background:var(--cream)}
+    .category:nth-child(3) .category-icon{background:var(--blue)}
+    .category:nth-child(4) .category-icon{background:#f8e4ef}
+    .category h3{font-size:15px;margin-bottom:6px}
+    .category p{font-size:12px;color:var(--muted)}
+    .showcase{background:#f3f7fb}
+    .showcase-inner{max-width:1200px;margin:auto;padding:76px 24px}
+    .catalog-tools{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px;flex-wrap:wrap}
+    .filter-note{font-size:12px;color:var(--muted)}
+    .catalog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .item{background:#fff;border-radius:17px;overflow:hidden;box-shadow:0 8px 25px #2330440b;transition:.2s}
+    .item:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .visual{height:220px;position:relative;display:grid;place-items:center;overflow:hidden}
+    .visual.cream{background:linear-gradient(135deg,#eee0cb,#f8f1e7)}
+    .visual.rose{background:linear-gradient(135deg,#f7d1e3,#e8c9f2)}
+    .visual.sky{background:linear-gradient(135deg,#d9eaf8,#c8d9f2)}
+    .visual.lilac{background:linear-gradient(135deg,#e7d9f3,#d9c9e9)}
+    .visual.sand{background:linear-gradient(135deg,#e8d8bd,#d7c5ad)}
+    .visual.mint{background:linear-gradient(135deg,#d8eee7,#c9dfe4)}
+    .device{height:145px;width:65px;border-radius:13px;background:linear-gradient(90deg,#17151a,#55515a,#17151a);box-shadow:12px 14px 20px #2c213333;transform:rotate(-8deg);display:flex;align-items:center;justify-content:center;position:relative}
+    .device:before{content:"";position:absolute;top:-7px;width:25px;height:8px;border-radius:5px 5px 0 0;background:#39343c}
+    .device:after{content:"";position:absolute;bottom:12px;width:5px;height:5px;border-radius:50%;background:#d8b9d0}
+    .device span{writing-mode:vertical-rl;color:#fff;font-size:10px;font-weight:900;letter-spacing:1px}
+    .device.pink-device{background:linear-gradient(90deg,#9c3979,#f3a8cf,#a84282)}
+    .device.blue-device{background:linear-gradient(90deg,#294b78,#9ac4e7,#31517e)}
+    .device.purple-device{background:linear-gradient(90deg,#5a3c79,#c3a0df,#5c407c)}
+    .device.silver-device{background:linear-gradient(90deg,#555,#ddd,#555)}
+    .device.green-device{background:linear-gradient(90deg,#386c62,#b4d8c8,#386c62)}
+    .visual-label{position:absolute;top:14px;left:14px;background:#ffffffd9;padding:6px 10px;border-radius:20px;font-size:9px;font-weight:800;letter-spacing:1px}
+    .item-info{padding:19px}
+    .item-info .kind{font-size:9px;color:var(--pink-dark);font-weight:900;letter-spacing:1.5px}
+    .item-info h3{font-size:17px;margin:5px 0}
+    .item-info p{font-size:12px;color:var(--muted);min-height:38px}
+    .sample-price{font-size:20px;font-weight:900;color:var(--pink-dark);margin-top:12px}
+    .sample-price small{display:block;font-size:9px;font-weight:600;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+    .details{margin-top:14px;border:0;background:#30263a;color:#fff;padding:10px 15px;border-radius:7px;font-size:10px;font-weight:800;letter-spacing:.8px;cursor:pointer}
+    .details:hover{background:var(--pink-dark)}
+    .empty{display:none;text-align:center;padding:25px;color:var(--muted);grid-column:1/-1}
+    .about{display:grid;grid-template-columns:1.2fr .8fr;gap:45px;align-items:center}
+    .about p{color:var(--muted);font-size:14px;margin-top:12px}
+    .about-panel{border-radius:20px;padding:40px;text-align:center;background:linear-gradient(135deg,#f6dce9,#e5def4)}
+    .about-panel strong{font-size:66px;display:block;color:#a75e92;line-height:1.2}
+    .notice{background:#30263a;color:#fff;text-align:center;padding:48px 24px}
+    .notice h2{color:#f3b6d5}
+    .notice p{max-width:760px;margin:auto;color:#eee;font-size:14px}
+    .contact-form{max-width:560px;margin:auto;display:grid;gap:12px}
+    .contact-form input,.contact-form textarea{width:100%;padding:14px;border:1px solid #e8dfe8;border-radius:9px;outline:none}
+    .contact-form textarea{height:120px;resize:vertical}
+    .contact-form button{justify-self:center}
+    footer{background:#211a29;color:#fff;text-align:center;padding:30px 20px}
+    footer p{font-size:11px;color:#c9c0ce;margin-top:8px}
+    .modal{display:none;position:fixed;inset:0;background:#17111dcc;z-index:50;align-items:center;justify-content:center;padding:20px}
+    .modal.show{display:flex}
+    .modal-box{background:#fff;border-radius:16px;padding:28px;max-width:430px;width:100%;position:relative}
+    .modal-box h3{margin-bottom:10px}
+    .modal-box p{color:var(--muted);font-size:14px}
+    .close{position:absolute;right:15px;top:10px;border:0;background:none;font-size:25px;cursor:pointer}
+    .header-actions{display:flex;align-items:center;gap:10px}
+    .bag-button{border:0;background:#30263a;color:#fff;padding:11px 14px;border-radius:7px;font-size:10px;font-weight:800;letter-spacing:1px;cursor:pointer;white-space:nowrap}
+    .bag-button span{display:inline-grid;place-items:center;background:#e8a6c9;color:#30263a;border-radius:50%;width:19px;height:19px;margin-left:5px}
+    .add-demo{width:100%;margin-top:10px;border:1px solid #d9a2c0;background:#fff7fb;color:#9d4778;padding:10px;border-radius:7px;font-size:10px;font-weight:800;letter-spacing:.7px;cursor:pointer}
+    .add-demo:hover{background:#f8e3ef}
+    .bag-overlay{display:none;position:fixed;inset:0;background:#17111d80;z-index:60}
+    .bag-overlay.show{display:block}
+    .bag-drawer{position:absolute;right:0;top:0;height:100%;width:min(390px,92vw);background:#fff;padding:25px;display:flex;flex-direction:column;box-shadow:-10px 0 35px #17111d22}
+    .bag-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:17px}
+    .bag-head h3{font-family:Georgia,serif;font-size:23px}
+    .bag-close{border:0;background:none;font-size:25px;cursor:pointer}
+    .bag-lines{flex:1;overflow:auto;padding:15px 0}
+    .bag-line{display:grid;grid-template-columns:1fr auto;gap:8px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
+    .bag-line small{display:block;color:var(--muted);font-size:11px}
+    .qty-controls{display:flex;align-items:center;gap:10px;margin-top:8px}
+    .qty-controls button{width:25px;height:25px;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer}
+    .bag-bottom{border-top:1px solid var(--line);padding-top:17px}
+    .subtotal{display:flex;justify-content:space-between;font-weight:800;margin-bottom:14px}
+    .checkout-demo{width:100%;border:0;background:#30263a;color:#fff;padding:13px;border-radius:5px;font-size:10px;font-weight:800;letter-spacing:1px;cursor:pointer}
+    .bag-note{font-size:10px;color:var(--muted);margin-top:10px}
+    .checkout-preview{display:none;margin-top:15px;padding:15px;background:#f8f2f7;border-radius:9px;font-size:12px}
+    .checkout-preview.show{display:block}
+    .checkout-preview h4{margin-bottom:7px}
+    .checkout-preview button{margin-top:12px;border:0;background:#9d4778;color:#fff;padding:10px 13px;border-radius:5px;cursor:pointer}
+    .empty-bag{color:var(--muted);font-size:13px;padding:20px 0}
+    @media(max-width:900px){.nav-wrap{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center;flex-wrap:wrap}.category-grid{grid-template-columns:repeat(2,1fr)}.catalog-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.nav-wrap{justify-content:center}.search{width:100%}nav{gap:14px}.hero-inner{grid-template-columns:1fr;text-align:center;padding:55px 22px}.hero-copy{margin:auto}.hero-actions{justify-content:center}.hero-art{height:190px}.orb.one{width:180px;height:180px}.orb.two{width:100px;height:100px}.category-grid,.catalog-grid{grid-template-columns:1fr}.about{grid-template-columns:1fr;text-align:center}.about-panel{padding:28px}.section,.showcase-inner{padding:58px 18px}}
+  </style>
+</head>
+<body>
+  <div class="topline">PANGAN VAPE SHOP • STUDENT WEBSITE PROJECT • INFORMATIONAL SHOWCASE</div>
+  <header>
+    <div class="nav-wrap">
+      <a class="logo" href="#home">PANGAN<span>.</span></a>
+      <nav>
+        <a href="#home">HOME</a>
+        <a href="#categories">CATEGORIES</a>
+        <a href="#showcase">SHOWCASE</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+      <div class="header-actions">
+        <div class="search">
+          <input id="searchInput" type="search" placeholder="Search the showcase..." aria-label="Search showcase">
+          <button id="searchButton" aria-label="Search">⌕</button>
+        </div>
+        <button class="bag-button" id="openBag">DEMO BAG <span id="bagCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">WELCOME TO PANGAN</p>
+          <h1>VAPE DESIGN<br><span>SHOWCASE.</span></h1>
+          <p class="hero-copy">A clean, modern student website presenting visual references and general educational information about electronic vaping devices and nicotine awareness.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#showcase">EXPLORE SHOWCASE</a>
+            <a class="btn secondary" href="#about">ABOUT THE PROJECT</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orb one"></div><div class="orb two"></div><div class="art-word">P.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-head">
+        <p class="eyebrow">EXPLORE THE WEBSITE</p>
+        <h2>Browse Categories</h2>
+        <p>Choose a topic to learn more about the design and information featured in this school project.</p>
+      </div>
+      <div class="category-grid">
+        <article class="category"><div class="category-icon">▣</div><h3>Device Designs</h3><p>Visual examples of common electronic device shapes and finishes.</p></article>
+        <article class="category"><div class="category-icon">◈</div><h3>Product References</h3><p>A design gallery based on the names supplied for this project.</p></article>
+        <article class="category"><div class="category-icon">▤</div><h3>Vaping Information</h3><p>General educational information about vaping devices.</p></article>
+        <article class="category"><div class="category-icon">!</div><h3>Health Awareness</h3><p>Learn about nicotine dependence and potential health risks.</p></article>
+      </div>
+    </section>
+
+    <section class="showcase" id="showcase">
+      <div class="showcase-inner">
+        <div class="section-head">
+          <p class="eyebrow">PANGAN COLLECTION</p>
+          <h2>Featured Flavor Reference Gallery</h2>
+          <p>Fictional sample values for a classroom demo. Add items to the demo bag to preview a simulated checkout; no purchases are possible.</p>
+        </div>
+        <div class="catalog-tools">
+          <strong>Flavor references</strong>
+          <span class="filter-note">Use the search field above to filter the gallery.</span>
+        </div>
+        <div class="catalog-grid" id="catalogGrid">
+
+<!-- BLCK MNL COZ FLAVORS -->
+
+<article class="item" data-search="blck mnl coz pink snow strawberry ice cream">
+  <div class="visual rose">
+    <span class="visual-label">BLCK MNL COZ</span>
+    <div class="device pink-device"><span>BLCK MNL</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Pink Snow Strawberry Ice Cream</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱450 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Pink Snow Strawberry Ice Cream" data-price="450">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Pink Snow Strawberry Ice Cream" data-description="BLCK MNL COZ flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="blck mnl coz rainbow cd bear candy">
+  <div class="visual lilac">
+    <span class="visual-label">BLCK MNL COZ</span>
+    <div class="device purple-device"><span>BLCK MNL</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Rainbow CD Bear Candy</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱450 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Rainbow CD Bear Candy" data-price="450">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Rainbow CD Bear Candy" data-description="BLCK MNL COZ flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="blck mnl coz shirota iced yakult">
+  <div class="visual cream">
+    <span class="visual-label">BLCK MNL COZ</span>
+    <div class="device"><span>BLCK MNL</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Shirota Iced Yakult</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱450 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Shirota Iced Yakult" data-price="450">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Shirota Iced Yakult" data-description="BLCK MNL COZ flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="blck mnl coz red bomb ice watermelon">
+  <div class="visual rose">
+    <span class="visual-label">BLCK MNL COZ</span>
+    <div class="device pink-device"><span>BLCK MNL</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Red Bomb Ice Watermelon</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱450 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Red Bomb Ice Watermelon" data-price="450">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Red Bomb Ice Watermelon" data-description="BLCK MNL COZ flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="blck mnl coz purple snow ice grape">
+  <div class="visual lilac">
+    <span class="visual-label">BLCK MNL COZ</span>
+    <div class="device purple-device"><span>BLCK MNL</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Purple Snow Ice Grape</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱450 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Purple Snow Ice Grape" data-price="450">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Purple Snow Ice Grape" data-description="BLCK MNL COZ flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="blck mnl coz black berry blackcurrant">
+  <div class="visual sky">
+    <span class="visual-label">BLCK MNL COZ</span>
+    <div class="device blue-device"><span>BLCK MNL</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Black Berry Blackcurrant</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱450 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Black Berry Blackcurrant" data-price="450">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Black Berry Blackcurrant" data-description="BLCK MNL COZ flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="blck mnl coz mix very mix berry">
+  <div class="visual lilac">
+    <span class="visual-label">BLCK MNL COZ</span>
+    <div class="device purple-device"><span>BLCK MNL</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Mix Very Mix Berry</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱450 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Mix Very Mix Berry" data-price="450">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Mix Very Mix Berry" data-description="BLCK MNL COZ flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="blck mnl coz blush rasp ice lychee">
+  <div class="visual rose">
+    <span class="visual-label">BLCK MNL COZ</span>
+    <div class="device pink-device"><span>BLCK MNL</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Blush Rasp Ice Lychee</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱450 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Blush Rasp Ice Lychee" data-price="450">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Blush Rasp Ice Lychee" data-description="BLCK MNL COZ flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="blck mnl coz iced pink strawberry">
+  <div class="visual rose">
+    <span class="visual-label">BLCK MNL COZ</span>
+    <div class="device pink-device"><span>BLCK MNL</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Iced Pink Strawberry</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱450 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Iced Pink Strawberry" data-price="450">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Iced Pink Strawberry" data-description="BLCK MNL COZ flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="blck mnl coz green ice melon">
+  <div class="visual mint">
+    <span class="visual-label">BLCK MNL COZ</span>
+    <div class="device green-device"><span>BLCK MNL</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Green Ice Melon</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱450 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Green Ice Melon" data-price="450">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Green Ice Melon" data-description="BLCK MNL COZ flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="blck mnl coz nerdy gem nerdy candy">
+  <div class="visual sky">
+    <span class="visual-label">BLCK MNL COZ</span>
+    <div class="device blue-device"><span>BLCK MNL</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Nerdy Gem Nerdy Candy</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱450 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Nerdy Gem Nerdy Candy" data-price="450">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Nerdy Gem Nerdy Candy" data-description="BLCK MNL COZ flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="blck mnl coz rainbow ck rainbow cake">
+  <div class="visual cream">
+    <span class="visual-label">BLCK MNL COZ</span>
+    <div class="device"><span>BLCK MNL</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Rainbow CK Rainbow Cake</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱450 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Rainbow CK Rainbow Cake" data-price="450">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Rainbow CK Rainbow Cake" data-description="BLCK MNL COZ flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<!-- IGET BAR PRO FLAVORS -->
+
+<article class="item" data-search="iget bar pro strawberry raspberry">
+  <div class="visual rose">
+    <span class="visual-label">IGET BAR PRO</span>
+    <div class="device pink-device"><span>IGET BAR</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Strawberry Raspberry</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱550 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Strawberry Raspberry" data-price="550">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Strawberry Raspberry" data-description="IGET BAR PRO flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="iget bar pro cherry pomegranate">
+  <div class="visual rose">
+    <span class="visual-label">IGET BAR PRO</span>
+    <div class="device pink-device"><span>IGET BAR</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Cherry Pomegranate</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱550 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Cherry Pomegranate" data-price="550">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Cherry Pomegranate" data-description="IGET BAR PRO flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="iget bar pro blackberry pomegranate cherry">
+  <div class="visual lilac">
+    <span class="visual-label">IGET BAR PRO</span>
+    <div class="device purple-device"><span>IGET BAR</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Blackberry Pomegranate Cherry</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱550 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Blackberry Pomegranate Cherry" data-price="550">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Blackberry Pomegranate Cherry" data-description="IGET BAR PRO flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="iget bar pro strawberry watermelon ice">
+  <div class="visual rose">
+    <span class="visual-label">IGET BAR PRO</span>
+    <div class="device pink-device"><span>IGET BAR</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Strawberry Watermelon Ice</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱550 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Strawberry Watermelon Ice" data-price="550">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Strawberry Watermelon Ice" data-description="IGET BAR PRO flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="iget bar pro strawberry kiwi ice">
+  <div class="visual rose">
+    <span class="visual-label">IGET BAR PRO</span>
+    <div class="device pink-device"><span>IGET BAR</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Strawberry Kiwi Ice</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱550 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Strawberry Kiwi Ice" data-price="550">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Strawberry Kiwi Ice" data-description="IGET BAR PRO flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="iget bar pro orange fanta soda">
+  <div class="visual cream">
+    <span class="visual-label">IGET BAR PRO</span>
+    <div class="device"><span>IGET BAR</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Orange Fanta Soda</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱550 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Orange Fanta Soda" data-price="550">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Orange Fanta Soda" data-description="IGET BAR PRO flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="iget bar pro kiwi pineapple">
+  <div class="visual mint">
+    <span class="visual-label">IGET BAR PRO</span>
+    <div class="device green-device"><span>IGET BAR</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Kiwi Pineapple</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱550 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Kiwi Pineapple" data-price="550">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Kiwi Pineapple" data-description="IGET BAR PRO flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+
+<article class="item" data-search="iget bar pro grapefruit guava lemon ice">
+  <div class="visual sky">
+    <span class="visual-label">IGET BAR PRO</span>
+    <div class="device blue-device"><span>IGET BAR</span></div>
+  </div>
+  <div class="item-info">
+    <span class="kind">FLAVOR REFERENCE</span>
+    <h3>Grapefruit Guava Lemon Ice</h3>
+    <p>Flavor name shown in the supplied reference image.</p>
+    <div class="sample-price">₱550 <small>fictional sample value</small></div>
+    <button class="add-demo" data-name="Grapefruit Guava Lemon Ice" data-price="550">ADD TO DEMO BAG</button>
+    <button class="details" data-title="Grapefruit Guava Lemon Ice" data-description="IGET BAR PRO flavor reference from the supplied school-project document.">VIEW INFORMATION</button>
+  </div>
+</article>
+                    <p class="empty" id="emptyState">No matching gallery entries found. Try another search.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div>
+        <p class="eyebrow">ABOUT THIS WEBSITE</p>
+        <h2>A modern look for a student project.</h2>
+        <p>PANGAN is a front-end website project built to demonstrate a storefront-inspired layout using HTML, CSS, and JavaScript. It includes a responsive navigation bar, searchable gallery cards, information pop-ups, and a contact-form demonstration.</p>
+        <p>The gallery is for educational presentation only. It does not offer nicotine products for purchase.</p>
+      </div>
+      <div class="about-panel"><strong>P.</strong><h3>PANGAN VAPE SHOP</h3><p>Student Website Project</p></div>
+    </section>
+
+    <section class="notice">
+      <h2>Health & Safety Notice</h2>
+      <p>Vaping is not risk-free. Nicotine is addictive and can be harmful, particularly to young people. This website is an educational design demonstration, not a product sales or ordering service.</p>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-head">
+        <p class="eyebrow">GET IN TOUCH</p><h2>Contact the Project Team</h2>
+        <p>Send a demonstration message about the website.</p>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <input type="text" id="contactName" placeholder="Your name" required>
+        <input type="email" placeholder="Your email" required>
+        <textarea placeholder="Your message" required></textarea>
+        <button class="btn" type="submit">SEND DEMO MESSAGE</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="logo">PANGAN<span>.</span></div>
+    <p>Student Website Project • 2026</p>
+    <p>Educational showcase only. The bag and checkout are non-transactional classroom demonstrations.</p>
+    <p>© 2026 PANGAN. All rights reserved.</p>
+  </footer>
+
+  <div class="bag-overlay" id="bagOverlay">
+    <aside class="bag-drawer" role="dialog" aria-modal="true" aria-label="Demo shopping bag">
+      <div class="bag-head"><h3>Your demo bag</h3><button class="bag-close" id="closeBag" aria-label="Close">&times;</button></div>
+      <div class="bag-lines" id="bagLines"><p class="empty-bag">Your demo bag is empty.</p></div>
+      <div class="bag-bottom">
+        <div class="subtotal"><span>Sample subtotal</span><span id="bagSubtotal">₱0</span></div>
+        <button class="checkout-demo" id="checkoutDemo">CONTINUE TO CHECKOUT PREVIEW →</button>
+        <p class="bag-note">Classroom simulation only. These are fictional sample values. No order, payment, or delivery will take place.</p>
+        <div class="checkout-preview" id="checkoutPreview">
+          <h4>Checkout preview</h4>
+          <p id="checkoutSummary">Your selected sample items will appear here.</p>
+          <p style="margin-top:7px"><strong>Demo total: <span id="checkoutTotal">₱0</span></strong></p>
+          <button id="finishDemo">FINISH DEMO</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="close" id="closeModal" aria-label="Close">&times;</button>
+      <p class="eyebrow">GALLERY INFORMATION</p>
+      <h3 id="modalTitle">Information</h3>
+      <p id="modalDescription"></p>
+      <button class="details" id="doneModal">CLOSE</button>
+    </div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const items = [...document.querySelectorAll('.item')];
+    const emptyState = document.getElementById('emptyState');
+
+    function filterGallery() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      items.forEach(item => {
+        const match = item.dataset.search.includes(query);
+        item.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      emptyState.style.display = visible ? 'none' : 'block';
+    }
+
+    searchInput.addEventListener('input', filterGallery);
+    document.getElementById('searchButton').addEventListener('click', filterGallery);
+
+    const modal = document.getElementById('infoModal');
+    function closeModal() { modal.classList.remove('show'); }
+    document.querySelectorAll('.details').forEach(button => {
+      button.addEventListener('click', () => {
+        document.getElementById('modalTitle').textContent = button.dataset.title;
+        document.getElementById('modalDescription').textContent = button.dataset.description;
+        modal.classList.add('show');
+      });
+    });
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    document.getElementById('doneModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
+
+    // Non-transactional shopping-bag simulation for the school project.
+    const demoBag = {};
+    const bagOverlay = document.getElementById('bagOverlay');
+    const bagLines = document.getElementById('bagLines');
+    const bagSubtotal = document.getElementById('bagSubtotal');
+    const bagCount = document.getElementById('bagCount');
+    const checkoutPreview = document.getElementById('checkoutPreview');
+    const money = amount => '₱' + amount.toLocaleString('en-PH');
+
+    function renderBag() {
+      const entries = Object.entries(demoBag);
+      const count = entries.reduce((sum, [, item]) => sum + item.qty, 0);
+      const subtotal = entries.reduce((sum, [, item]) => sum + item.price * item.qty, 0);
+      bagCount.textContent = count;
+      bagSubtotal.textContent = money(subtotal);
+      if (!entries.length) {
+        bagLines.innerHTML = '<p class="empty-bag">Your demo bag is empty.</p>';
+      } else {
+        bagLines.innerHTML = entries.map(([name, item]) => `
+          <div class="bag-line">
+            <div><strong>${name}</strong><small>${money(item.price)} each • sample value</small>
+              <div class="qty-controls">
+                <button data-change="-1" data-name="${name}" aria-label="Decrease quantity">−</button>
+                <span>${item.qty}</span>
+                <button data-change="1" data-name="${name}" aria-label="Increase quantity">+</button>
+                <button data-remove="${name}" style="width:auto;padding:0 7px">Remove</button>
+              </div>
+            </div>
+            <strong>${money(item.price * item.qty)}</strong>
+          </div>`).join('');
+      }
+      checkoutPreview.classList.remove('show');
+    }
+
+    document.querySelectorAll('.add-demo').forEach(button => {
+      button.addEventListener('click', () => {
+        const name = button.dataset.name;
+        if (!demoBag[name]) demoBag[name] = { price: Number(button.dataset.price), qty: 0 };
+        demoBag[name].qty += 1;
+        renderBag();
+        bagOverlay.classList.add('show');
+      });
+    });
+    document.getElementById('openBag').addEventListener('click', () => bagOverlay.classList.add('show'));
+    document.getElementById('closeBag').addEventListener('click', () => bagOverlay.classList.remove('show'));
+    bagOverlay.addEventListener('click', event => { if (event.target === bagOverlay) bagOverlay.classList.remove('show'); });
+    bagLines.addEventListener('click', event => {
+      const change = event.target.dataset.change;
+      const remove = event.target.dataset.remove;
+      if (change) {
+        const item = demoBag[event.target.dataset.name];
+        item.qty += Number(change);
+        if (item.qty <= 0) delete demoBag[event.target.dataset.name];
+        renderBag();
+      }
+      if (remove) { delete demoBag[remove]; renderBag(); }
+    });
+    document.getElementById('checkoutDemo').addEventListener('click', () => {
+      if (!Object.keys(demoBag).length) {
+        alert('Your demo bag is empty. Add a sample item first.');
+        return;
+      }
+      const summary = Object.entries(demoBag).map(([name, item]) => `${name} × ${item.qty}`).join(', ');
+      document.getElementById('checkoutSummary').textContent = summary;
+      document.getElementById('checkoutTotal').textContent = bagSubtotal.textContent;
+      checkoutPreview.classList.add('show');
+    });
+    document.getElementById('finishDemo').addEventListener('click', () => {
+      alert('Demo checkout complete! This is only a classroom simulation. No order or payment was made.');
+      Object.keys(demoBag).forEach(key => delete demoBag[key]);
+      renderBag();
+      bagOverlay.classList.remove('show');
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      alert(`Thank you, ${name}! This is a school-project form demonstration; no message was sent.`);
+      event.target.reset();
+    });
+  </script>
+</body>
+</html>
